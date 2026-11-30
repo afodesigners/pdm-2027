@@ -609,9 +609,11 @@ body.lb-open{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .rm-card-stage{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding-bottom:14svh;pointer-events:none}
 
 /* desktop card overlay */
-.rm-card-overlay{position:relative;width:300px;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1)}
+.rm-card-overlay{position:relative;width:min(380px,calc(100vw - 32px));pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1)}
 .rm-card-overlay.is-open{pointer-events:all;opacity:1;transform:translateY(0)}
 .rm-card-overlay .rm-card{border-radius:14px;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,.7),0 4px 16px rgba(0,0,0,.4)}
+.rm-card-overlay .rm-card__photo{height:250px}
+.rm-card-overlay .rm-card__city{font-size:22px}
 .rm-card-overlay #rm-card-img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* mobile city stack */
@@ -619,10 +621,10 @@ body.lb-open{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .rm-city-card{position:relative;width:100%}
 .rm-city-card__photo{height:65vw;max-height:300px;overflow:hidden;position:relative}
 .rm-city-card__photo img{display:block;width:100%;height:100%;object-fit:cover}
-.rm-city-card__num{position:absolute;top:12px;left:12px;background:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-family:var(--stereo);font-size:12px;font-weight:700;color:var(--ink)}
+.rm-city-card__num{position:absolute;top:12px;left:12px;background:#fff;min-width:32px;width:auto;padding:0 10px;border-radius:16px;line-height:1;height:32px;display:flex;align-items:center;justify-content:center;font-family:var(--stereo);font-size:12px;font-weight:700;color:var(--ink)}
 .rm-city-card__body{background:#111316;padding:16px 20px 20px;border-top:1px solid rgba(255,255,255,.06)}
-.rm-city-card__row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
-.rm-city-card__name{font-family:var(--stereo);font-size:20px;letter-spacing:.04em;color:#fff;margin:0;text-transform:uppercase}
+.rm-city-card__row{flex-wrap:wrap;row-gap:4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rm-city-card__name{min-width:0;font-family:var(--stereo);font-size:20px;letter-spacing:.04em;color:#fff;margin:0;text-transform:uppercase}
 .rm-city-card__cat{font-family:var(--stereo);font-size:11px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
 .rm-city-card__region{font-size:13px;color:rgba(255,255,255,.45);margin:0 0 3px}
 .rm-city-card__coords{font-family:var(--body);font-size:12px;color:rgba(255,255,255,.3);margin:0}
@@ -646,10 +648,10 @@ body.lb-open{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .rm-card__photo-close:hover{background:rgba(0,0,0,.8)}
 .rm-card__photo-close svg{display:block}
 /* stop number badge on photo */
-.rm-card__stop{position:absolute;top:10px;left:10px;width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--stereo);font-size:12px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.rm-card__stop{position:absolute;top:10px;left:10px;min-width:28px;width:auto;padding:0 9px;border-radius:14px;line-height:1;letter-spacing:.02em;height:28px;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--stereo);font-size:12px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .rm-card__body{padding:16px 18px 18px;background:#111316}
-.rm-card__row1{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.rm-card__city{font-family:var(--stereo);font-size:20px;letter-spacing:.04em;color:#fff;margin:0;text-transform:uppercase}
+.rm-card__row1{flex-wrap:wrap;row-gap:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rm-card__city{min-width:0;font-family:var(--stereo);font-size:20px;letter-spacing:.04em;color:#fff;margin:0;text-transform:uppercase}
 .rm-card__cat{font-family:var(--stereo);font-size:11px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
 .rm-card__region{font-size:13px;color:rgba(255,255,255,.45);margin:0 0 4px}
 .rm-card__coords{font-family:var(--body);font-size:12px;color:rgba(255,255,255,.3);margin:0 0 12px;letter-spacing:.02em}

@@ -1252,14 +1252,14 @@ window.scrollTo(0, 0);
   if (typeof L === 'undefined' || !document.getElementById('rm-map')) return;
 
   const CITIES = [
-    { id:'montreal',  name:'Montreal',  cat:'Americas',    region:'Quebec, Canada',           coords:'45.5017° N, 73.5673° W', lat:45.5017,  lng:-73.5673, img:'assets/img/map-montreal.webp' },
-    { id:'london',    name:'London',    cat:'Europe',      region:'United Kingdom',           coords:'51.5074° N, 0.1278° W',  lat:51.5074,  lng:-0.1278,  img:'assets/img/map-london.webp' },
-    { id:'monaco',    name:'Monaco',    cat:'Europe',      region:'Principality of Monaco',   coords:'43.7384° N, 7.4246° E',  lat:43.7384,  lng:7.4246,   img:'assets/img/map-monaco.webp' },
-    { id:'monza',     name:'Monza',     cat:'Europe',      region:'Italy',                    coords:'45.6156° N, 9.2811° E',  lat:45.6156,  lng:9.2811,   img:'assets/img/map-monza.webp' },
-    { id:'barcelona', name:'Barcelona', cat:'Europe',      region:'Spain',                    coords:'41.3851° N, 2.1734° E',  lat:41.3851,  lng:2.1734,   img:'assets/img/map-barcelona.webp' },
-    { id:'dubai',     name:'Dubai',     cat:'Middle East', region:'UAE',                      coords:'25.2048° N, 55.2708° E', lat:25.2048,  lng:55.2708,  img:'assets/img/map-dubai.webp' },
-    { id:'macau',     name:'Macau',     cat:'Asia',        region:'Macau SAR, China',         coords:'22.1987° N, 113.5439° E',lat:22.1987,  lng:113.5439, img:'assets/img/map-macau.webp' },
-    { id:'melbourne', name:'Melbourne', cat:'Oceania',     region:'Australia',                coords:'37.8136° S, 144.9631° E',lat:-37.8136, lng:144.9631, img:'assets/img/map-melbourne.webp' },
+    { id:'montreal',  name:'Montreal',  cat:'Americas',    region:'Quebec, Canada',           coords:'45.5017° N, 73.5673° W', lat:45.5017,  lng:-73.5673, img:'assets/img/map-montreal.webp', pos:'50% 50%' },
+    { id:'london',    name:'London',    cat:'Europe',      region:'United Kingdom',           coords:'51.5074° N, 0.1278° W',  lat:51.5074,  lng:-0.1278,  img:'assets/img/map-london.webp', pos:'50% 68%' },
+    { id:'monaco',    name:'Monaco',    cat:'Europe',      region:'Principality of Monaco',   coords:'43.7384° N, 7.4246° E',  lat:43.7384,  lng:7.4246,   img:'assets/img/map-monaco.webp', pos:'50% 70%' },
+    { id:'monza',     name:'Monza',     cat:'Europe',      region:'Italy',                    coords:'45.6156° N, 9.2811° E',  lat:45.6156,  lng:9.2811,   img:'assets/img/map-monza.webp', pos:'50% 45%' },
+    { id:'barcelona', name:'Barcelona', cat:'Europe',      region:'Spain',                    coords:'41.3851° N, 2.1734° E',  lat:41.3851,  lng:2.1734,   img:'assets/img/map-barcelona.webp', pos:'50% 80%' },
+    { id:'dubai',     name:'Dubai',     cat:'Middle East', region:'UAE',                      coords:'25.2048° N, 55.2708° E', lat:25.2048,  lng:55.2708,  img:'assets/img/map-dubai.webp', pos:'50% 95%' },
+    { id:'macau',     name:'Macau',     cat:'Asia',        region:'Macau SAR, China',         coords:'22.1987° N, 113.5439° E',lat:22.1987,  lng:113.5439, img:'assets/img/map-macau.webp', pos:'50% 38%' },
+    { id:'melbourne', name:'Melbourne', cat:'Oceania',     region:'Australia',                coords:'37.8136° S, 144.9631° E',lat:-37.8136, lng:144.9631, img:'assets/img/map-melbourne.webp', pos:'50% 40%' },
   ];
 
   /* touch devices (iPad, phones): the map is scroll-driven, so it must never swallow a swipe */
@@ -1295,7 +1295,7 @@ window.scrollTo(0, 0);
       card.className = 'rm-city-card';
       card.innerHTML = `
         <div class="rm-city-card__photo">
-          <img src="${c.img}" alt="${c.name}" loading="lazy" decoding="async">
+          <img src="${c.img}" alt="${c.name}" style="object-position:${c.pos||'50% 50%'}" loading="lazy" decoding="async">
           <span class="rm-city-card__num">${String(i + 1).padStart(2, '0')}</span>
         </div>
         <div class="rm-city-card__body">
@@ -1326,7 +1326,7 @@ window.scrollTo(0, 0);
   function cardHTML(c, stopNum) {
     return `
       <div class="rm-card__photo">
-        <img src="${c.img}" alt="${c.name}" loading="lazy">
+        <img src="${c.img}" alt="${c.name}" style="object-position:${c.pos||'50% 50%'}" loading="lazy">
         <span class="rm-card__stop">${stopNum}</span>
         <button class="rm-card__photo-close" onclick="(function(b){var p=b.closest('.leaflet-popup');if(p){var cb=p.querySelector('.leaflet-popup-close-button');if(cb)cb.click();}})(this)" aria-label="Close">
           <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1 1l9 9M10 1L1 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1401,7 +1401,7 @@ window.scrollTo(0, 0);
     if (cardRegion)    cardRegion.textContent     = c.region;
     if (cardCoords)    cardCoords.textContent     = c.coords;
     /* set src here (not in HTML) so the image loads on-demand, not on page load */
-    if (cardImg) { cardImg.alt = c.name; if (cardImg.dataset.src !== c.img) { cardImg.src = c.img; cardImg.dataset.src = c.img; } }
+    if (cardImg) { cardImg.alt = c.name; cardImg.style.objectPosition = c.pos || '50% 50%'; if (cardImg.dataset.src !== c.img) { cardImg.src = c.img; cardImg.dataset.src = c.img; } }
     if (overlayEl) { overlayEl.setAttribute('aria-hidden', 'false'); overlayEl.classList.add('is-open'); }
   }
 
