@@ -1295,7 +1295,7 @@ window.scrollTo(0, 0);
       card.className = 'rm-city-card';
       card.innerHTML = `
         <div class="rm-city-card__photo">
-          <img src="${c.img}" alt="${c.name}" style="object-position:${c.pos||'50% 50%'}" loading="lazy" decoding="async">
+          <img src="${c.img}" alt="${c.name}" loading="lazy" decoding="async">
           <span class="rm-city-card__num">${String(i + 1).padStart(2, '0')}</span>
         </div>
         <div class="rm-city-card__body">
@@ -1306,6 +1306,8 @@ window.scrollTo(0, 0);
           <p class="rm-city-card__region">${c.region}</p>
           <p class="rm-city-card__coords">${c.coords}</p>
         </div>`;
+      /* set via CSSOM: CSP blocks inline style="" attributes */
+      card.querySelector('img').style.objectPosition = c.pos || '50% 50%';
       stackEl.appendChild(card);
     });
   }
