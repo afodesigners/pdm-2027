@@ -818,7 +818,7 @@ window.scrollTo(0, 0);
           { src:'assets/img/p-car-overhead.jpg',    alt:'Formula car viewed from above in pit lane',      h:false },
           { src:'assets/img/p-car-dusk.jpg',        alt:'Formula car rear view at golden hour',           h:false },
           { src:'assets/img/ph-h-formation.webp',    alt:'Cars lined up on the grid formation lap',        h:true  },
-          { src:'assets/img/ph-h-race-start.webp',   alt:'Race start moment — cars off the line',          h:true  },
+          { src:'assets/img/ph-h-race-start.webp',   alt:'Race start moment as cars leave the line',          h:true  },
           { src:'assets/img/p-driver-red.jpg',      alt:'Driver in red race suit, paddock portrait',      h:false },
           { src:'assets/img/p-car-rear.jpg',        alt:'Formula car rear at circuit with grandstands',   h:false },
           { src:'assets/img/ph-h-battle.webp',       alt:'Side by side battle through the corner',         h:true  },
